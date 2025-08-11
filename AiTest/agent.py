@@ -213,6 +213,8 @@ def main():
                     "room": "101",
                     "start_date": "2024-05-01",
                     "end_date": "2024-05-05",
+                    "start": "2024-05-01T00:00:00",
+                    "end": "2024-05-05T00:00:00",
                     "guest_name": "Alex Johnson",
                     "services": ["breakfast", "parking"],
                 }

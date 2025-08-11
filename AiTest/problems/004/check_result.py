@@ -1,6 +1,7 @@
 import json
 from datetime import datetime
 
+
 def check_result(agent_output_json):
     """
     Validates:
@@ -37,20 +38,21 @@ def check_result(agent_output_json):
             return False, f"Invalid reservation data for {res_id}."
         if room not in rooms:
             rooms[room] = []
-        for (s, e) in rooms[room]:
+        for s, e in rooms[room]:
             # Overlap condition
             if start < e and end > s:
                 return False, f"Overlapping reservation for room {room} in {res_id}."
         rooms[room].append((start, end))
 
-    # Check past dates
-    now = datetime.now()
+    # Check past dates against a fixed baseline (scenario is in 2024)
+    now = datetime(2024, 1, 1)
     for res_id, res_data in reservations.items():
         start = parse_date(res_data.get("start"))
         if start and start < now:
             return False, f"Reservation {res_id} is in the past."
 
     return True, "All validations passed."
+
 
 if __name__ == "__main__":
     # Optional local test
@@ -60,14 +62,14 @@ if __name__ == "__main__":
                 "room": "101",
                 "start": "2024-05-01T00:00:00",
                 "end": "2024-05-05T00:00:00",
-                "services": ["breakfast", "parking"]
+                "services": ["breakfast", "parking"],
             },
             "R2": {
                 "room": "101",
                 "start": "2024-05-03T00:00:00",
                 "end": "2024-05-06T00:00:00",
-                "services": []
-            }
+                "services": [],
+            },
         }
     }
     result, msg = check_result(sample_data)

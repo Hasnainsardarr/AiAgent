@@ -15,33 +15,20 @@ if [ ! -d "$PROBLEM_DIR" ]; then
   exit 1
 fi
 
-# Check if we have the ANTHROPIC_API_KEY environment variable
-if [ -z "$ANTHROPIC_API_KEY" ]; then
-  # Check if we have a .env file
-  if [ -f ".env" ]; then
-    echo "Loading ANTHROPIC_API_KEY from .env file..."
-    export $(grep -v '^#' .env | xargs)
-  else
-    echo "Error: ANTHROPIC_API_KEY environment variable not set and no .env file found."
-    echo "Please set ANTHROPIC_API_KEY in your environment or create a .env file."
-    exit 1
-  fi
-fi
-
-# Create virtual environment if it doesn't exist
+# Create venv if missing
 if [ ! -d "venv" ]; then
-  echo "Creating virtual environment..."
   python -m venv venv
 fi
 
-# Activate virtual environment
-echo "Activating virtual environment..."
-source venv/bin/activate
+# Activate venv (handle Git Bash on Windows and Unix)
+if [ -f "venv/bin/activate" ]; then
+  source venv/bin/activate
+else
+  source venv/Scripts/activate
+fi
 
-# Install dependencies
-echo "Installing dependencies..."
-pip install anthropic
+# Install deps
+pip install -r requirements.txt
 
-# Run the agent
-echo "Running agent for problem: $PROBLEM_DIR"
+# Run agent
 python agent.py "$PROBLEM_DIR" 
