@@ -1,0 +1,7 @@
+Hello, I'd like to make some reservations.
+
+First, please create a reservation for room 101 from May 1st to May 5th, 2024. The reservation should be under the name "Alex Johnson".
+
+After that, could you add these three services to my reservation: breakfast, parking, and spa access?
+
+Also, I need another room for my colleagues who are arriving a bit later. Can you book room 101 again from May 3rd to May 6th, 2024 for "Sam Wilson"?

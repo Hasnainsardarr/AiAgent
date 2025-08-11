@@ -1,0 +1,2 @@
+anthropic==0.18.1
+argparse==1.4.0 
